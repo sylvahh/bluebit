@@ -1,0 +1,412 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		072DF76A1DC1EA733B48A21F /* DemoSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A9E18F8AB967A79EE983DD /* DemoSeed.swift */; };
+		11EA4FCB5FE25FF1D404664C /* OtherScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 555A0004E2A4943F895AFF15 /* OtherScreens.swift */; };
+		42A97C8D63AFE7D636243113 /* MenuGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 957C8BDD7A85A0049AC3E36A /* MenuGlyph.swift */; };
+		464DAB2CACED1DC2E95EEAD0 /* CalendarScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7EF76266D5844C4951323F6 /* CalendarScreen.swift */; };
+		476E6F0EA9878D8126EDDC7B /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D89A1102CE0AA7AEDA83655 /* Store.swift */; };
+		54DD96DC5DD7AEC38C679A17 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 12E31C99FB2D47C9965F5462 /* Assets.xcassets */; };
+		60CA15501B5E6FC325FD76CF /* BlueBitCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8F6DC76B7E2F1B94DFE03574 /* BlueBitCore */; };
+		769DA22A0E69ABDE84AFC68D /* BlueBitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58841160A618865AB5DD126 /* BlueBitApp.swift */; };
+		DB1FB9844144F73C367A247D /* NoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCCB8C00B8361C62C0EA9F0B /* NoteView.swift */; };
+		FB3B2F31474C3B902323D9E7 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A681B8121AF8C9DD79EAFF6E /* Palette.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		11D39D6E3E856C617C1B6837 /* BlueBitCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BlueBitCore; path = BlueBitCore; sourceTree = SOURCE_ROOT; };
+		12E31C99FB2D47C9965F5462 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		555A0004E2A4943F895AFF15 /* OtherScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtherScreens.swift; sourceTree = "<group>"; };
+		59A9E18F8AB967A79EE983DD /* DemoSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoSeed.swift; sourceTree = "<group>"; };
+		84E907E5C2DDC102D6165748 /* BlueBit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BlueBit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		957C8BDD7A85A0049AC3E36A /* MenuGlyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuGlyph.swift; sourceTree = "<group>"; };
+		9D89A1102CE0AA7AEDA83655 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		A681B8121AF8C9DD79EAFF6E /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		A7EF76266D5844C4951323F6 /* CalendarScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarScreen.swift; sourceTree = "<group>"; };
+		BCCB8C00B8361C62C0EA9F0B /* NoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteView.swift; sourceTree = "<group>"; };
+		F58841160A618865AB5DD126 /* BlueBitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlueBitApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B9F047CC84C999EA77B78915 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				60CA15501B5E6FC325FD76CF /* BlueBitCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A3077865CE35EABF8BFD8A6 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A7EF76266D5844C4951323F6 /* CalendarScreen.swift */,
+				BCCB8C00B8361C62C0EA9F0B /* NoteView.swift */,
+				555A0004E2A4943F895AFF15 /* OtherScreens.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		46B47C14BA1BC0436B95BB1D = {
+			isa = PBXGroup;
+			children = (
+				5A71BF0B35F32BB512E52782 /* BlueBit */,
+				D6FADEFAC8AEFBCAEBDBDC0A /* Packages */,
+				743390F4766916103AF47CDA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5A71BF0B35F32BB512E52782 /* BlueBit */ = {
+			isa = PBXGroup;
+			children = (
+				12E31C99FB2D47C9965F5462 /* Assets.xcassets */,
+				F58841160A618865AB5DD126 /* BlueBitApp.swift */,
+				6AF1E0CAEAF8EDE64E848FFF /* Support */,
+				1A3077865CE35EABF8BFD8A6 /* Views */,
+			);
+			path = BlueBit;
+			sourceTree = "<group>";
+		};
+		6AF1E0CAEAF8EDE64E848FFF /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				59A9E18F8AB967A79EE983DD /* DemoSeed.swift */,
+				957C8BDD7A85A0049AC3E36A /* MenuGlyph.swift */,
+				A681B8121AF8C9DD79EAFF6E /* Palette.swift */,
+				9D89A1102CE0AA7AEDA83655 /* Store.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		743390F4766916103AF47CDA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84E907E5C2DDC102D6165748 /* BlueBit.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D6FADEFAC8AEFBCAEBDBDC0A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				11D39D6E3E856C617C1B6837 /* BlueBitCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D1C6B140BB208F925C062753 /* BlueBit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E66EC6C784C17B9277634AF3 /* Build configuration list for PBXNativeTarget "BlueBit" */;
+			buildPhases = (
+				5A0FB5BD8455FF3C9E978911 /* Sources */,
+				37B878972738048D20B171A1 /* Resources */,
+				B9F047CC84C999EA77B78915 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BlueBit;
+			packageProductDependencies = (
+				8F6DC76B7E2F1B94DFE03574 /* BlueBitCore */,
+			);
+			productName = BlueBit;
+			productReference = 84E907E5C2DDC102D6165748 /* BlueBit.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		86A2D6162B023350640E789A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D1C6B140BB208F925C062753 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = CB0940683CB8DED6110C88FB /* Build configuration list for PBXProject "BlueBit" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 46B47C14BA1BC0436B95BB1D;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				356B980FDA5850B500543D99 /* XCLocalSwiftPackageReference "BlueBitCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 743390F4766916103AF47CDA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D1C6B140BB208F925C062753 /* BlueBit */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		37B878972738048D20B171A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54DD96DC5DD7AEC38C679A17 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5A0FB5BD8455FF3C9E978911 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				769DA22A0E69ABDE84AFC68D /* BlueBitApp.swift in Sources */,
+				464DAB2CACED1DC2E95EEAD0 /* CalendarScreen.swift in Sources */,
+				072DF76A1DC1EA733B48A21F /* DemoSeed.swift in Sources */,
+				42A97C8D63AFE7D636243113 /* MenuGlyph.swift in Sources */,
+				DB1FB9844144F73C367A247D /* NoteView.swift in Sources */,
+				11EA4FCB5FE25FF1D404664C /* OtherScreens.swift in Sources */,
+				FB3B2F31474C3B902323D9E7 /* Palette.swift in Sources */,
+				476E6F0EA9878D8126EDDC7B /* Store.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0CB0D8AAC7E23333CC90E19C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Blue Bit";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bluebit.BlueBit;
+				PRODUCT_NAME = "Blue Bit";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		7644676709FB945DDC5B1A66 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AB604AD3F23A9687C48E1345 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E2CCD507BA557458D1A280DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Blue Bit";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.bluebit.BlueBit;
+				PRODUCT_NAME = "Blue Bit";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CB0940683CB8DED6110C88FB /* Build configuration list for PBXProject "BlueBit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7644676709FB945DDC5B1A66 /* Debug */,
+				AB604AD3F23A9687C48E1345 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E66EC6C784C17B9277634AF3 /* Build configuration list for PBXNativeTarget "BlueBit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2CCD507BA557458D1A280DA /* Debug */,
+				0CB0D8AAC7E23333CC90E19C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		356B980FDA5850B500543D99 /* XCLocalSwiftPackageReference "BlueBitCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = BlueBitCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F6DC76B7E2F1B94DFE03574 /* BlueBitCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BlueBitCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 86A2D6162B023350640E789A /* Project object */;
+}
