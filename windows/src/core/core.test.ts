@@ -381,6 +381,22 @@ describe("The Mac app's file", () => {
     expect(() => decodeData(json)).toThrow();
   });
 
+  test("fields from a newer Mac app are kept through edits and saves", () => {
+    const json = JSON.stringify({
+      version: 1, dayEndHour: 4, lastRolledDay: "2026-11-18", syncToken: "abc",
+      routines: [{ id: "10000000-0000-4000-8000-000000000001", title: "Read", stars: 1, weekdays: [0], color: "teal" }],
+      days: { "2026-11-18": { edited: false, mood: 3, tasks: [{ id: "A20DF68D-F65C-4201-AC53-DC8E46EC3FBD", title: "a", stars: 1, done: false, note: "keep me" }] } },
+    });
+    const d = decodeData(json);
+    toggleTask(d, "A20DF68D-F65C-4201-AC53-DC8E46EC3FBD", "2026-11-18", "2026-11-18");
+    renameTask(d, "A20DF68D-F65C-4201-AC53-DC8E46EC3FBD", "2026-11-18", "b", "2026-11-18");
+    const back = JSON.parse(encodeData(d));
+    expect(back.syncToken).toBe("abc");
+    expect(back.routines[0].color).toBe("teal");
+    expect(back.days["2026-11-18"].mood).toBe(3);
+    expect(back.days["2026-11-18"].tasks[0]).toMatchObject({ note: "keep me", title: "b", done: true });
+  });
+
   test("accepts null for empty optionals and lowercase ids", () => {
     const d = decodeData(
       '{"version":1,"days":{"2026-11-18":{"tasks":[{"id":"a20df68d-f65c-4201-ac53-dc8e46ec3fbd","title":"a","stars":1,"done":false,"routineID":null}],"edited":false,"tray":null}},"routines":[],"dayEndHour":4,"lastRolledDay":null}',

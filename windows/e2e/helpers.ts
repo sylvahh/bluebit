@@ -20,11 +20,24 @@ export function dataWith(days: Record<string, unknown>, more: Record<string, unk
 export async function open(page: Page, path: string, opts: { json?: string; now?: Date } = {}) {
   await page.clock.install({ time: opts.now ?? WED_10AM });
   if (opts.json !== undefined) {
-    // A plain file on the same origin, so localStorage can be set before the app starts.
+    // A plain file on the same origin, so the stand-in's database can be filled before the
+    // app starts.
     await page.goto("/src/core/fixtures/mac-demo.json");
-    await page.evaluate((json) => {
-      localStorage.setItem("bluebit.mock.data", json);
-      localStorage.setItem("bluebit.mock.rev", "0");
+    await page.evaluate(async (json) => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const req = indexedDB.open("bluebit-mock", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("kv");
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(json, "data");
+        tx.objectStore("kv").put(0, "rev");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
     }, opts.json);
   }
   await page.goto(path);
@@ -41,6 +54,18 @@ export async function openPanel(page: Page, opts: { json?: string; now?: Date } 
 export async function savedJSON(page: Page): Promise<any> {
   return page.evaluate(async () => {
     await window.__blueBitStore?.settled();
-    return JSON.parse(localStorage.getItem("bluebit.mock.data") ?? "{}");
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const req = indexedDB.open("bluebit-mock", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("kv");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const json = await new Promise<string | undefined>((resolve, reject) => {
+      const req = db.transaction("kv", "readonly").objectStore("kv").get("data");
+      req.onsuccess = () => resolve(req.result as string | undefined);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    return JSON.parse(json ?? "{}");
   });
 }

@@ -19,6 +19,10 @@ pub struct Store {
     pub revision: u64,
     /// Set when the file on disk couldn't be read and was moved aside.
     pub load_problem: Option<String>,
+    /// Set when the file couldn't be read *and* couldn't be moved aside (for example, another
+    /// program has it locked). It may still hold the person's history, so it is never written
+    /// over: changes stay in memory and every save reports this.
+    write_blocked: Option<String>,
 }
 
 pub enum Commit {
@@ -32,15 +36,41 @@ impl Store {
     /// Reads the file, or starts empty if there is none. A file that can't be read is moved
     /// aside as data-unreadable-<time>.json (never overwritten) and the app starts fresh.
     pub fn open(path: PathBuf, stamp: &str) -> Store {
-        let (value, data, load_problem) = match fs::read_to_string(&path) {
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => fresh(None),
-            Err(e) => fresh(Some(set_aside(&path, stamp, &e.to_string()))),
-            Ok(text) => match parse(&text) {
-                Ok((v, d)) => (v, d, None),
-                Err(why) => fresh(Some(set_aside(&path, stamp, &why))),
-            },
+        let (value, data) = fresh();
+        let mut store = Store { path, value, data, revision: 0, load_problem: None, write_blocked: None };
+        let text = match read_with_retries(&store.path) {
+            Ok(None) => return store, // first launch
+            Ok(Some(text)) => text,
+            Err(e) => {
+                let why = format!(
+                    "Blue Bit couldn't open its saved data ({e}). The file was left untouched, and changes won't be saved until Blue Bit is restarted."
+                );
+                store.load_problem = Some(why.clone());
+                store.write_blocked = Some(why);
+                return store;
+            }
         };
-        Store { path, value, data, revision: 0, load_problem }
+        match parse(&text) {
+            Ok((v, d)) => {
+                store.value = v;
+                store.data = d;
+            }
+            Err(why) => match set_aside(&store.path, stamp) {
+                Ok(name) => {
+                    store.load_problem = Some(format!(
+                        "Blue Bit couldn't read its saved data ({why}), so it started a fresh file. The old file was kept as {name} in the same folder."
+                    ));
+                }
+                Err(e) => {
+                    let msg = format!(
+                        "Blue Bit couldn't read its saved data ({why}) or move it aside ({e}). The file was left untouched, and changes won't be saved until Blue Bit is restarted."
+                    );
+                    store.load_problem = Some(msg.clone());
+                    store.write_blocked = Some(msg);
+                }
+            },
+        }
+        store
     }
 
     /// The data as compact JSON, for a window to load.
@@ -64,13 +94,19 @@ impl Store {
         self.value = value;
         self.data = data;
         self.revision += 1;
-        let save_error = write_atomic(&self.path, &self.value).err();
+        let save_error = match &self.write_blocked {
+            Some(why) => Some(why.clone()),
+            None => write_atomic(&self.path, &self.value).err(),
+        };
         Ok(Commit::Saved { revision: self.revision, changed: true, save_error })
     }
 
     /// Writes the current data (used once at startup so a fresh file exists).
     pub fn save(&self) -> Result<(), String> {
-        write_atomic(&self.path, &self.value)
+        match &self.write_blocked {
+            Some(why) => Err(why.clone()),
+            None => write_atomic(&self.path, &self.value),
+        }
     }
 }
 
@@ -80,12 +116,50 @@ fn parse(text: &str) -> Result<(Value, Data), String> {
     Ok((value, data))
 }
 
-fn fresh(problem: Option<String>) -> (Value, Data, Option<String>) {
-    let (v, d) = parse(EMPTY).expect("the empty file is valid");
-    (v, d, problem)
+fn fresh() -> (Value, Data) {
+    parse(EMPTY).expect("the empty file is valid")
 }
 
-fn set_aside(path: &Path, stamp: &str, why: &str) -> String {
+/// The file's text, or None if there is no file. Another program (antivirus, backup, a sync
+/// tool) can hold the file for a moment at sign-in, so failed reads are retried for about 2 s.
+fn read_with_retries(path: &Path) -> Result<Option<String>, String> {
+    let mut last = String::new();
+    for attempt in 0..10 {
+        match fs::read(path) {
+            Ok(bytes) => return decode_text(&bytes).map(Some),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(e) => last = e.to_string(),
+        }
+        if attempt < 9 {
+            std::thread::sleep(std::time::Duration::from_millis(200));
+        }
+    }
+    Err(last)
+}
+
+/// The file as text. Blue Bit writes UTF-8, but a file edited by hand may have been saved with
+/// a byte-order mark or as UTF-16 (Notepad's "Unicode", older PowerShell); those read fine too.
+fn decode_text(bytes: &[u8]) -> Result<String, String> {
+    let utf16 = |rest: &[u8], big_endian: bool| -> Result<String, String> {
+        if rest.len() % 2 != 0 {
+            return Err("the file is cut off".into());
+        }
+        let units: Vec<u16> = rest
+            .chunks_exact(2)
+            .map(|c| if big_endian { u16::from_be_bytes([c[0], c[1]]) } else { u16::from_le_bytes([c[0], c[1]]) })
+            .collect();
+        String::from_utf16(&units).map_err(|e| e.to_string())
+    };
+    match bytes {
+        [0xEF, 0xBB, 0xBF, rest @ ..] => String::from_utf8(rest.to_vec()).map_err(|e| e.to_string()),
+        [0xFF, 0xFE, rest @ ..] => utf16(rest, false),
+        [0xFE, 0xFF, rest @ ..] => utf16(rest, true),
+        _ => String::from_utf8(bytes.to_vec()).map_err(|e| e.to_string()),
+    }
+}
+
+/// Moves the unreadable file to data-unreadable-<stamp>.json and returns that name.
+fn set_aside(path: &Path, stamp: &str) -> Result<String, String> {
     let dir = path.parent().unwrap_or_else(|| Path::new("."));
     let mut aside = dir.join(format!("data-unreadable-{stamp}.json"));
     let mut n = 2;
@@ -93,15 +167,8 @@ fn set_aside(path: &Path, stamp: &str, why: &str) -> String {
         aside = dir.join(format!("data-unreadable-{stamp}-{n}.json"));
         n += 1;
     }
-    let name = aside.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    match fs::rename(path, &aside) {
-        Ok(()) => format!(
-            "Blue Bit couldn't read its saved data ({why}), so it started a fresh file. The old file was kept as {name} in the same folder."
-        ),
-        Err(e) => format!(
-            "Blue Bit couldn't read its saved data ({why}) and couldn't move it aside ({e}). It started fresh; the old file was left as it was."
-        ),
-    }
+    fs::rename(path, &aside).map_err(|e| e.to_string())?;
+    Ok(aside.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())
 }
 
 /// Writes pretty JSON (sorted keys, like the Mac app) to a temporary file next to `path`,
@@ -169,6 +236,70 @@ mod tests {
         fs::write(&path, "[]").unwrap();
         let s2 = Store::open(path, "2026-11-29T01-00-00Z");
         assert!(s2.load_problem.unwrap().contains("-2.json"));
+    }
+
+    #[test]
+    fn a_file_that_cant_be_opened_is_never_written_over() {
+        // A folder where the file should be: reading fails (like a file another program has
+        // locked), and nothing may replace it.
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("data.json");
+        fs::create_dir(&path).unwrap();
+        fs::write(path.join("history"), "keep me").unwrap();
+        let mut s = Store::open(path.clone(), "x");
+        assert!(s.load_problem.as_deref().unwrap().contains("left untouched"));
+        assert!(s.save().is_err());
+        match s.commit(ONE_TASK, 0).unwrap() {
+            Commit::Saved { revision, save_error, .. } => {
+                assert_eq!(revision, 1, "the change is kept in memory");
+                assert!(save_error.unwrap().contains("won't be saved"));
+            }
+            Commit::Conflict { .. } => panic!(),
+        }
+        assert_eq!(fs::read_to_string(path.join("history")).unwrap(), "keep me");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn an_unreadable_file_that_cant_be_moved_aside_is_never_written_over() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("data.json");
+        fs::write(&path, "{ damaged").unwrap();
+        // A read-only folder: the file can be read but not renamed or replaced.
+        fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o555)).unwrap();
+        let mut s = Store::open(path.clone(), "x");
+        let problem = s.load_problem.clone().unwrap();
+        assert!(problem.contains("left untouched"), "{problem}");
+        let saved = s.commit(ONE_TASK, 0).unwrap();
+        fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(matches!(saved, Commit::Saved { save_error: Some(_), .. }));
+        assert_eq!(fs::read_to_string(&path).unwrap(), "{ damaged");
+    }
+
+    #[test]
+    fn reads_files_saved_with_a_byte_order_mark_or_as_utf16() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("data.json");
+        let expected: Value = serde_json::from_str(ONE_TASK).unwrap();
+
+        let mut bom = vec![0xEF, 0xBB, 0xBF];
+        bom.extend_from_slice(ONE_TASK.as_bytes());
+        fs::write(&path, &bom).unwrap();
+        let s = Store::open(path.clone(), "x");
+        assert!(s.load_problem.is_none());
+        assert_eq!(serde_json::from_str::<Value>(&s.json()).unwrap(), expected);
+
+        for big_endian in [false, true] {
+            let mut bytes = if big_endian { vec![0xFE, 0xFF] } else { vec![0xFF, 0xFE] };
+            for unit in ONE_TASK.encode_utf16() {
+                bytes.extend_from_slice(&if big_endian { unit.to_be_bytes() } else { unit.to_le_bytes() });
+            }
+            fs::write(&path, &bytes).unwrap();
+            let s = Store::open(path.clone(), "x");
+            assert!(s.load_problem.is_none(), "UTF-16 big_endian={big_endian}");
+            assert_eq!(serde_json::from_str::<Value>(&s.json()).unwrap(), expected);
+        }
     }
 
     #[test]

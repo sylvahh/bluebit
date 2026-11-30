@@ -1,21 +1,23 @@
 // A stand-in for the Rust process when the windows run in a plain browser (for tests and design
-// work). Each window is a browser tab, so they really do run separately, like the real app:
-// the master copy lives in localStorage, a Web Lock makes commits atomic, and a
-// BroadcastChannel tells the other tab about saves.
+// work). Each window is a browser tab, so they really do run separately, like the real app.
 //
-// Test hooks on window.__blueBitMock: reset(json?), json(), panelHeight, hidden, opened.
+// The master copy lives in IndexedDB: its read-write transactions are atomic across tabs, so a
+// commit's "check the revision, then write" can't interleave with another tab's. (localStorage
+// can't do this: each tab's process sees other tabs' writes only after a delay.) A
+// BroadcastChannel tells the other tab about saves, like Rust's "data-changed" event.
+//
+// Test hooks on window.__blueBitMock: panelHeight, hidden, opened, show(), hide().
+// Tests seed and read the data with the functions in e2e/helpers.ts, which use the same database.
 
 import { decodeData, encodeData } from "../core/codec";
 import { emptyData } from "../core/model";
 import type { Backend, CommitResult, DataChanged, LoadResult, Navigate } from "../store/backend";
 
-const DATA_KEY = "bluebit.mock.data";
-const REV_KEY = "bluebit.mock.rev";
+export const MOCK_DB = "bluebit-mock";
+const STORE = "kv";
 const AUTOSTART_KEY = "bluebit.mock.autostart";
 
 interface MockHooks {
-  reset(json?: string): void;
-  json(): string;
   panelHeight: number;
   hidden: number;
   opened: Navigate[];
@@ -34,12 +36,40 @@ type Message =
   | { kind: "data"; from: string; e: DataChanged }
   | { kind: "navigate"; to: string; nav: Navigate };
 
+function openDB(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(MOCK_DB, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+/** Runs `body` in one transaction and resolves with its result once the transaction commits. */
+function transact<T>(db: IDBDatabase, mode: IDBTransactionMode, body: (s: IDBObjectStore, done: (v: T) => void) => void): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, mode);
+    let value: T;
+    body(tx.objectStore(STORE), (v) => (value = v));
+    tx.oncomplete = () => resolve(value);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+function readBoth(s: IDBObjectStore, then: (json: string, revision: number) => void): void {
+  const data = s.get("data");
+  const rev = s.get("rev");
+  rev.onsuccess = () => then((data.result as string | undefined) ?? encodeData(emptyData()), (rev.result as number | undefined) ?? 0);
+}
+
 export function mockBackend(label: string): Backend {
   const channel = new BroadcastChannel("bluebit-mock");
   const shownCbs: (() => void)[] = [];
   const hiddenCbs: (() => void)[] = [];
   const navCbs: ((n: Navigate) => void)[] = [];
   const dataCbs: ((e: DataChanged) => void)[] = [];
+  const db = openDB();
 
   channel.onmessage = (m: MessageEvent<Message>) => {
     const msg = m.data;
@@ -47,17 +77,7 @@ export function mockBackend(label: string): Backend {
     if (msg.kind === "navigate" && msg.to === label) navCbs.forEach((cb) => cb(msg.nav));
   };
 
-  const read = () => ({
-    json: localStorage.getItem(DATA_KEY) ?? encodeData(emptyData()),
-    revision: Number(localStorage.getItem(REV_KEY) ?? "0"),
-  });
-
   const hooks: MockHooks = {
-    reset(json) {
-      localStorage.setItem(DATA_KEY, json ?? encodeData(emptyData()));
-      localStorage.setItem(REV_KEY, "0");
-    },
-    json: () => read().json,
     panelHeight: 0,
     hidden: 0,
     opened: [],
@@ -66,41 +86,40 @@ export function mockBackend(label: string): Backend {
   };
   window.__blueBitMock = hooks;
 
+  const listen = <T>(list: T[], cb: T) => {
+    list.push(cb);
+    return Promise.resolve(() => void list.splice(list.indexOf(cb), 1));
+  };
+
   return {
     label,
     async load(): Promise<LoadResult> {
+      const { json, revision } = await transact<{ json: string; revision: number }>(await db, "readonly", (s, done) =>
+        readBoth(s, (json, revision) => done({ json, revision })),
+      );
       const seedDemo = label === "main" && new URLSearchParams(location.search).has("seedDemo");
-      return { ...read(), problem: null, path: "C:\\Users\\you\\AppData\\Roaming\\Blue Bit\\data.json", seedDemo };
+      return { json, revision, problem: null, path: "C:\\Users\\you\\AppData\\Roaming\\Blue Bit\\data.json", seedDemo };
     },
-    commit(json, base): Promise<CommitResult> {
-      return navigator.locks.request("bluebit-mock-commit", () => {
-        const cur = read();
-        if (base !== cur.revision) return { ok: false, revision: cur.revision, json: cur.json, saveError: null };
-        decodeData(json); // like the process, refuse anything that isn't valid data
-        if (json === cur.json) return { ok: true, revision: cur.revision, json: null, saveError: null };
-        const revision = cur.revision + 1;
-        localStorage.setItem(DATA_KEY, json);
-        localStorage.setItem(REV_KEY, String(revision));
-        channel.postMessage({ kind: "data", from: label, e: { json, revision } } satisfies Message);
-        return { ok: true, revision, json: null, saveError: null };
-      });
+    async commit(json, base): Promise<CommitResult> {
+      decodeData(json); // like the process, refuse anything that isn't valid data
+      const result = await transact<CommitResult>(await db, "readwrite", (s, done) =>
+        readBoth(s, (current, revision) => {
+          if (base !== revision) return done({ ok: false, revision, json: current, saveError: null });
+          if (json === current) return done({ ok: true, revision, json: null, saveError: null });
+          s.put(json, "data");
+          s.put(revision + 1, "rev");
+          done({ ok: true, revision: revision + 1, json: null, saveError: null });
+        }),
+      );
+      if (result.ok && result.revision !== base) {
+        channel.postMessage({ kind: "data", from: label, e: { json, revision: result.revision } } satisfies Message);
+      }
+      return result;
     },
-    onDataChanged: async (cb) => {
-      dataCbs.push(cb);
-      return () => dataCbs.splice(dataCbs.indexOf(cb), 1);
-    },
-    onPanelShown: async (cb) => {
-      shownCbs.push(cb);
-      return () => shownCbs.splice(shownCbs.indexOf(cb), 1);
-    },
-    onPanelHidden: async (cb) => {
-      hiddenCbs.push(cb);
-      return () => hiddenCbs.splice(hiddenCbs.indexOf(cb), 1);
-    },
-    onNavigate: async (cb) => {
-      navCbs.push(cb);
-      return () => navCbs.splice(navCbs.indexOf(cb), 1);
-    },
+    onDataChanged: (cb) => listen(dataCbs, cb),
+    onPanelShown: (cb) => listen(shownCbs, cb),
+    onPanelHidden: (cb) => listen(hiddenCbs, cb),
+    onNavigate: (cb) => listen(navCbs, cb),
     async panelResize(height) {
       hooks.panelHeight = height;
     },

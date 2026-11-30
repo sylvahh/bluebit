@@ -154,6 +154,16 @@ export class Store {
     this.sync.apply(edit);
   }
 
+  /**
+   * "Today" for a change the person is making. The clock is re-read first: after the computer
+   * wakes up past the day end, a check-off must land on the new day's sheet, not yesterday's,
+   * even before the 30-second clock tick or a focus event has noticed.
+   */
+  private todayNow(): Day {
+    this.refreshDay();
+    return this.snap.today;
+  }
+
   // MARK: Reading
 
   sheet(day: Day): DaySheet | undefined {
@@ -163,22 +173,22 @@ export class Store {
   // MARK: Tasks (each edit captures today, like the Mac app's `let t = today`)
 
   toggle(id: string, day: Day): void {
-    const t = this.snap.today;
+    const t = this.todayNow();
     this.change((d) => void toggleTask(d, id, day, t));
   }
 
   setStars(id: string, day: Day, stars?: number): void {
-    const t = this.snap.today;
+    const t = this.todayNow();
     this.change((d) => setStars(d, id, day, t, stars));
   }
 
   remove(id: string, day: Day): void {
-    const t = this.snap.today;
+    const t = this.todayNow();
     this.change((d) => removeTask(d, id, day, t));
   }
 
   rename(id: string, day: Day, text: string): void {
-    const t = this.snap.today;
+    const t = this.todayNow();
     const task = this.snap.data.days[day]?.tasks.find((x) => x.id === id);
     const parsed = parseTaskInput(text);
     if (!task || !parsed) return;
@@ -191,18 +201,18 @@ export class Store {
   /** Returns false (and changes nothing) for blank input. */
   addTask(raw: string, day: Day): boolean {
     if (parseTaskInput(raw) === null) return false;
-    const t = this.snap.today;
+    const t = this.todayNow();
     this.change((d) => void addTask(d, raw, day, t));
     return true;
   }
 
   bringBack(id?: string): void {
-    const t = this.snap.today;
+    const t = this.todayNow();
     this.change((d) => bringBack(d, t, id));
   }
 
   dismissTray(): void {
-    const t = this.snap.today;
+    const t = this.todayNow();
     this.change((d) => dismissTray(d, t));
   }
 

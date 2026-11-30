@@ -33,6 +33,8 @@ const PANEL_MARGIN: f64 = 12.0;
 /// it) and then delivers the click. A click this soon after a hide is that same click, and
 /// must not reopen the note. https://github.com/tauri-apps/tauri/issues/8869
 const REOPEN_GUARD: Duration = Duration::from_millis(400);
+/// How long after a double-click the tray icon ignores the button release that ends it.
+const DOUBLE_CLICK_TAIL: Duration = Duration::from_millis(600);
 /// How often the tray icon re-checks the date, score, taskbar theme and display scale.
 const TRAY_TICK: Duration = Duration::from_secs(15);
 
@@ -47,6 +49,8 @@ struct Ui {
     /// The tray icon's last known position (physical pixels).
     tray_rect: Option<position::Rect>,
     panel_hidden_at: Option<Instant>,
+    /// After a double-click on the tray icon, the button release that follows is ignored.
+    ignore_clicks_until: Option<Instant>,
     /// --seed-demo: the main window fills the demo file on its first load.
     seed_pending: bool,
     /// Show the main window once its page has drawn (every launch except sign-in).
@@ -289,8 +293,29 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
             _ => {}
         })
         .on_tray_icon_event(|tray, event| {
-            if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, rect, .. } = event {
-                toggle_panel(tray.app_handle(), Some(icon_rect(&rect)));
+            let app = tray.app_handle();
+            match event {
+                TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, rect, .. } => {
+                    let ignored = {
+                        let state = app.state::<AppState>();
+                        let ui = state.ui.lock().unwrap();
+                        ui.ignore_clicks_until.is_some_and(|t| Instant::now() < t)
+                    };
+                    if !ignored {
+                        toggle_panel(app, Some(icon_rect(&rect)));
+                    }
+                }
+                // Windows sends Up, DoubleClick, Up for a double-click. The first Up opened the
+                // note; a double-click means "open the app", the Windows convention.
+                TrayIconEvent::DoubleClick { button: MouseButton::Left, .. } => {
+                    {
+                        let state = app.state::<AppState>();
+                        state.ui.lock().unwrap().ignore_clicks_until = Some(Instant::now() + DOUBLE_CLICK_TAIL);
+                    }
+                    hide_panel_now(app);
+                    show_main(app, None);
+                }
+                _ => {}
             }
         });
     #[cfg(target_os = "macos")]
@@ -394,6 +419,9 @@ pub fn run() {
             }
             let stamp = chrono::Utc::now().format("%Y-%m-%dT%H-%M-%SZ").to_string();
             let store = store::Store::open(path, &stamp);
+            // A problem with the saved file is explained in the main window, so it opens even
+            // at sign-in (when it would otherwise stay in the taskbar corner).
+            let has_problem = store.load_problem.is_some();
             if !store.path.exists() {
                 if let Err(e) = store.save() {
                     eprintln!("Blue Bit: couldn't create {}: {e}", store.path.display());
@@ -405,10 +433,11 @@ pub fn run() {
                     panel_height: 420.0,
                     tray_rect: None,
                     panel_hidden_at: None,
+                    ignore_clicks_until: None,
                     seed_pending: seed_demo,
                     // --show-panel is for screenshots: the main window would take focus and
                     // the note hides when it loses focus.
-                    show_main_when_ready: !at_sign_in && !has("--show-panel"),
+                    show_main_when_ready: (!at_sign_in || has_problem) && !has("--show-panel"),
                     tray_key: None,
                     pin_panel: has("--show-panel"),
                 }),
@@ -417,9 +446,12 @@ pub fn run() {
             build_tray(app.handle())?;
             fit_main_window(app.handle());
 
+            // The periodic redraw runs on the main thread, like the redraw after each save
+            // (commands run there), so an older score can never be drawn over a newer one.
             let handle = app.handle().clone();
             std::thread::spawn(move || loop {
-                refresh_tray(&handle);
+                let h = handle.clone();
+                let _ = handle.run_on_main_thread(move || refresh_tray(&h));
                 std::thread::sleep(TRAY_TICK);
             });
 

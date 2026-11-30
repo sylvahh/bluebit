@@ -17,6 +17,16 @@ const UUID_RE = /^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0
 
 type Obj = Record<string, unknown>;
 
+/**
+ * Fields this version doesn't know (say, from a newer Mac app), kept as they are so saving
+ * doesn't drop them. Rules that copy an item keep them; brand-new items start without.
+ */
+function extras(o: Obj, known: readonly string[]): Obj {
+  const out: Obj = {};
+  for (const key of Object.keys(o)) if (!known.includes(key)) out[key] = o[key];
+  return out;
+}
+
 function obj(v: unknown, path: string): Obj {
   if (typeof v !== "object" || v === null || Array.isArray(v)) throw new DecodeError(path, "expected an object");
   return v as Obj;
@@ -62,6 +72,7 @@ function opt<T>(o: Obj, key: string, path: string, read: (v: unknown, p: string)
 function task(v: unknown, path: string): TaskItem {
   const o = obj(v, path);
   const t: TaskItem = {
+    ...extras(o, ["id", "title", "stars", "done", "routineID", "carriedFrom"]),
     id: uuid(o.id, `${path}.id`),
     title: str(o.title, `${path}.title`),
     stars: clampStars(int(o.stars, `${path}.stars`)),
@@ -76,12 +87,17 @@ function task(v: unknown, path: string): TaskItem {
 
 function tray(v: unknown, path: string): Tray {
   const o = obj(v, path);
-  return { from: day(o.from, `${path}.from`), tasks: arr(o.tasks, `${path}.tasks`).map((t, i) => task(t, `${path}.tasks[${i}]`)) };
+  return {
+    ...extras(o, ["from", "tasks"]),
+    from: day(o.from, `${path}.from`),
+    tasks: arr(o.tasks, `${path}.tasks`).map((t, i) => task(t, `${path}.tasks[${i}]`)),
+  };
 }
 
 function sheet(v: unknown, path: string): DaySheet {
   const o = obj(v, path);
   const s: DaySheet = {
+    ...extras(o, ["tasks", "tray", "edited"]),
     tasks: arr(o.tasks, `${path}.tasks`).map((t, i) => task(t, `${path}.tasks[${i}]`)),
     edited: bool(o.edited, `${path}.edited`),
   };
@@ -93,6 +109,7 @@ function sheet(v: unknown, path: string): DaySheet {
 function routine(v: unknown, path: string): Routine {
   const o = obj(v, path);
   return {
+    ...extras(o, ["id", "title", "stars", "weekdays"]),
     id: uuid(o.id, `${path}.id`),
     title: str(o.title, `${path}.title`),
     stars: clampStars(int(o.stars, `${path}.stars`)),
@@ -109,6 +126,7 @@ export function decodeData(json: string): BlueBitData {
     days[day(key, `data.days["${key}"]`)] = sheet(daysObj[key], `data.days["${key}"]`);
   }
   const data: BlueBitData = {
+    ...extras(o, ["version", "days", "routines", "dayEndHour", "lastRolledDay"]),
     version: int(o.version, "data.version"),
     days,
     routines: arr(o.routines, "data.routines").map((r, i) => routine(r, `data.routines[${i}]`)),

@@ -13,7 +13,28 @@ mod imp {
     use windows_registry::CURRENT_USER;
 
     const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
+    /// Task Manager's Startup apps on/off switch. A value whose first byte is odd (usually
+    /// 03) means the person turned Blue Bit off there; even (02, 06) or missing means on.
+    const APPROVED: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
     const NAME: &str = "Blue Bit";
+
+    fn disabled_in_task_manager() -> bool {
+        CURRENT_USER
+            .open(APPROVED)
+            .and_then(|k| k.get_value(NAME))
+            .map(|v| v.first().is_some_and(|b| b & 1 == 1))
+            .unwrap_or(false)
+    }
+
+    /// Clears Task Manager's "off" so turning the switch on really starts Blue Bit at sign-in.
+    fn clear_task_manager_flag() -> Result<(), String> {
+        if let Ok(key) = CURRENT_USER.options().read().write().open(APPROVED) {
+            if key.get_value(NAME).is_ok() {
+                key.remove_value(NAME).map_err(|e| e.to_string())?;
+            }
+        }
+        Ok(())
+    }
 
     fn command() -> Result<String, String> {
         let exe = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -26,8 +47,9 @@ mod imp {
             Err(_) => return Ok(false),
         };
         match key.get_string(NAME) {
-            // Only "on" if it starts this copy of Blue Bit (an old install elsewhere doesn't count).
-            Ok(value) => Ok(value == command()?),
+            // Only "on" if it starts this copy of Blue Bit (an old install elsewhere doesn't
+            // count) and Task Manager hasn't turned it off.
+            Ok(value) => Ok(value == command()? && !disabled_in_task_manager()),
             Err(_) => Ok(false),
         }
     }
@@ -39,6 +61,7 @@ mod imp {
         } else if key.get_string(NAME).is_ok() {
             key.remove_value(NAME).map_err(|e| e.to_string())?;
         }
+        clear_task_manager_flag()?;
         is_enabled()
     }
 }
