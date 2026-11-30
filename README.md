@@ -12,6 +12,7 @@ The design spec is `design/prototype.html` (published as a clickable prototype).
 | `BlueBit/` | The SwiftUI app: menu bar note, main window (Today, Calendar, Routines, Settings), store and palette. |
 | `project.yml` | XcodeGen spec that generates `BlueBit.xcodeproj`. |
 | `scripts/make-icon.swift` | Renders the app icon. |
+| `windows/` | Blue Bit for Windows (Tauri 2: Rust + React). Same rules and the same data file format. See `windows/README.md`. |
 
 ## Build and run
 

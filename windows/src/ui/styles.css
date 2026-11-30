@@ -1,0 +1,565 @@
+/* Blue Bit's palette, copied from the Mac app (BlueBit/Support/Palette.swift, itself from
+   design/prototype.html). Restrained: tinted neutrals plus one blue, used for done, selected
+   and score. Light and dark follow the Windows app theme. */
+
+:root {
+  color-scheme: light dark;
+  --window: oklch(1 0 0);
+  --sidebar: oklch(0.975 0.004 258);
+  --ink: oklch(0.22 0.012 258);
+  --ink2: oklch(0.47 0.012 258);
+  --line: oklch(0.915 0.005 258);
+  --hover: oklch(0.45 0.03 258 / 0.07);
+  --blue: oklch(0.54 0.2 259);
+  --on-blue: oklch(1 0 0);
+  --tip-bg: oklch(0.24 0.012 258);
+  --tip-ink: oklch(0.98 0.003 258);
+  --wk: oklch(0.94 0.004 258);
+  --wk-ink: oklch(0.47 0.012 258);
+  --paper: oklch(0.995 0.002 258);
+  --paper-rule: oklch(0.87 0.007 258);
+  --paper-ink: oklch(0.22 0.012 258);
+  --paper-ink2: oklch(0.47 0.012 258);
+  --paper-hover: oklch(0.45 0.03 258 / 0.06);
+  --heat0: oklch(0.955 0.004 258);
+  --heat1: oklch(0.925 0.035 256);
+  --heat2: oklch(0.86 0.07 256);
+  --heat3: oklch(0.76 0.11 257);
+  --heat4: oklch(0.6 0.17 259);
+  --heat5: oklch(0.45 0.18 261);
+  --grade-d: oklch(0.84 0.15 92);
+  --grade-d-ink: oklch(0.22 0.03 92);
+  --grade-f: oklch(0.57 0.2 27);
+  --grade-f-ink: oklch(1 0 0);
+  --scrim: oklch(0.2 0.01 258 / 0.32);
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --window: oklch(0.205 0.006 258);
+    --sidebar: oklch(0.185 0.006 258);
+    --ink: oklch(0.95 0.004 258);
+    --ink2: oklch(0.74 0.01 258);
+    --line: oklch(0.3 0.008 258);
+    --hover: oklch(0.9 0.02 258 / 0.07);
+    --blue: oklch(0.68 0.16 256);
+    --on-blue: oklch(0.16 0.03 260);
+    --tip-bg: oklch(0.93 0.005 258);
+    --tip-ink: oklch(0.2 0.01 258);
+    --wk: oklch(0.245 0.005 258);
+    --wk-ink: oklch(0.72 0.01 258);
+    --paper: oklch(0.235 0.007 258);
+    --paper-rule: oklch(0.36 0.008 258);
+    --paper-ink: oklch(0.95 0.004 258);
+    --paper-ink2: oklch(0.74 0.01 258);
+    --paper-hover: oklch(0.9 0.02 258 / 0.07);
+    --heat0: oklch(0.255 0.007 258);
+    --heat1: oklch(0.31 0.045 258);
+    --heat2: oklch(0.39 0.085 258);
+    --heat3: oklch(0.49 0.12 258);
+    --heat4: oklch(0.62 0.15 256);
+    --heat5: oklch(0.76 0.13 252);
+    --scrim: oklch(0 0 0 / 0.45);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+body.main { background: var(--window); overflow: hidden; }
+body.panel { background: var(--paper); overflow: hidden; }
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: default; }
+input, select { font: inherit; color: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-radius: 4px; }
+/* Text lines on the note and routine names read as plain writing, like the Mac app: the caret
+   (and a soft fill on routine names) shows focus, not a ring. */
+.add-line:focus-visible, .task-edit:focus-visible, .routine-name input:focus-visible { outline: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Scroll areas never show a bar: Blue Bit's lists sit flush to the right edge, where a bar
+   would cover the checkboxes. Scrolling still works with the wheel, touchpad and keyboard. */
+.scroll-quiet { overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+.scroll-quiet::-webkit-scrollbar { display: none; }
+
+/* ---------- Main window layout ---------- */
+
+.app { display: grid; grid-template-columns: 200px 1fr; height: 100vh; }
+
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar .gap { height: 14px; }
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 5px;
+  color: var(--ink);
+  font-size: 13.5px;
+  text-align: left;
+  width: 100%;
+}
+.nav-item svg { color: var(--ink2); flex: none; }
+.nav-item:hover { background: var(--hover); }
+.nav-item[aria-current="page"] { background: var(--hover); font-weight: 600; }
+/* Windows 11's selection pill. */
+.nav-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--blue);
+}
+.nav-item[aria-current="page"] svg { color: var(--blue); }
+
+.content { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+.content-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 20px;
+  flex: none;
+}
+.content-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--window);
+  color: var(--ink);
+  font-size: 13px;
+}
+.toolbar-btn.icon { padding: 0; width: 32px; }
+.toolbar-btn:hover { background: var(--hover); }
+.toolbar-btn:active { background: var(--paper-hover); }
+
+.content-body { flex: 1; min-height: 0; container-type: inline-size; }
+
+.banner {
+  margin: 0 20px 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: color-mix(in oklch, var(--grade-f) 14%, var(--window));
+  color: var(--ink);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.banner span { flex: 1; }
+
+/* ---------- The note (day sheet) ---------- */
+
+.card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+
+.note {
+  background: var(--paper);
+  color: var(--paper-ink);
+  padding: 18px 22px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.note-head { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 28px 10px; text-align: center; }
+.note-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; margin: 0; line-height: 1.25; }
+.note-title-btn { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: 5px; }
+.note-title-btn:hover { background: var(--paper-hover); }
+.note-title-btn .chev { color: var(--paper-ink2); transition: transform 0.2s var(--ease-out); }
+.note-title-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.note-sub { font-size: 12px; color: var(--paper-ink2); }
+.note-flag { font-size: 12px; font-weight: 600; padding-top: 2px; }
+.note-late { font-size: 12px; color: var(--paper-ink2); padding-top: 2px; }
+.note-open { position: absolute; right: -8px; top: 0; }
+
+.quiet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: var(--paper-ink2);
+}
+.quiet-btn:hover { color: var(--paper-ink); background: var(--paper-hover); }
+.quiet-btn:active { background: var(--paper-hover); }
+
+.link-btn { font-size: 12.5px; font-weight: 500; color: var(--paper-ink2); padding: 3px 6px; border-radius: 5px; }
+.link-btn.strong { font-weight: 600; color: var(--paper-ink); }
+.link-btn:active { background: var(--paper-hover); }
+
+.rule { height: 1px; background: var(--paper-rule); }
+.rule-dashed {
+  height: 1px;
+  background-image: linear-gradient(to right, var(--paper-rule) 50%, transparent 50%);
+  background-size: 6px 1px;
+}
+
+/* The checkbox's click area reaches 4 px past the row (like the Mac app's padded checkbox).
+   Inside a scroll area that would also make the list scroll sideways by 4 px, so the scroll
+   area is widened by 4 px into the note's margin and the rows keep their width. */
+.task-list.scrolls { height: calc(9 * 41px); padding-right: 4px; margin-right: -4px; }
+
+.task-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 41px;
+  padding: 0 2px 1px;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.task-row:focus { background: var(--paper-hover); }
+.task-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: text;
+  padding: 9px 0;
+}
+.task-title.done { text-decoration: line-through; text-decoration-color: var(--paper-ink2); color: var(--paper-ink2); }
+.task-edit {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--paper-ink);
+  padding: 9px 0;
+}
+
+.stars { display: inline-flex; gap: 1px; align-items: center; height: 22px; padding: 0 3px; border-radius: 5px; }
+.stars:hover { background: var(--paper-hover); }
+.star { width: 9px; height: 9px; }
+.stars .on { color: var(--paper-ink2); }
+.stars.earned .on { color: var(--blue); }
+.stars .off { color: var(--paper-ink2); opacity: 0.35; }
+.task-row .stars.hide-empty .off { visibility: hidden; }
+.task-row .reveal { opacity: 0; pointer-events: none; }
+.task-row:hover .reveal,
+.task-row:focus .reveal,
+.task-row:focus-within .reveal { opacity: 1; pointer-events: auto; }
+.task-row:hover .stars.hide-empty .off,
+.task-row:focus .stars.hide-empty .off,
+.task-row:focus-within .stars.hide-empty .off { visibility: visible; }
+.task-row.editing .reveal { opacity: 0; pointer-events: none; }
+
+.remove-btn { width: 20px; height: 20px; }
+
+.check {
+  position: relative;
+  width: 27px;
+  height: 27px;
+  margin: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.check .box {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1.25px solid var(--paper-ink2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.check[aria-checked="true"] .box { background: var(--blue); border-color: var(--blue); }
+.check .box svg { color: var(--on-blue); width: 10px; height: 10px; transform: scale(0.6); opacity: 0; transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out); }
+.check[aria-checked="true"] .box svg { transform: scale(1); opacity: 1; }
+.check:disabled .box { border-style: dashed; }
+.check:hover:not(:disabled) .box { border-color: var(--paper-ink); }
+.check[aria-checked="true"]:hover .box { border-color: var(--blue); }
+
+.add-line {
+  font-size: 16px;
+  min-height: 41px;
+  border: 0;
+  border-bottom: 1px solid var(--paper-rule);
+  background: transparent;
+  color: var(--paper-ink);
+  padding: 0 2px;
+  width: 100%;
+}
+.add-line::placeholder { color: var(--paper-ink2); }
+
+.note-empty { font-size: 12.5px; color: var(--paper-ink2); text-align: center; padding-top: 12px; }
+.upcoming { padding-top: 14px; }
+.upcoming-head { font-size: 12px; font-weight: 500; color: var(--paper-ink2); padding-bottom: 2px; }
+.upcoming-item { font-size: 15px; color: var(--paper-ink2); min-height: 34px; display: flex; align-items: center; position: relative; }
+.upcoming-item .rule-dashed, .tray-item .rule-dashed { position: absolute; left: 0; right: 0; bottom: 0; }
+
+.tray { padding-bottom: 14px; }
+.tray-head { display: flex; align-items: center; gap: 2px; padding-bottom: 2px; }
+.tray-head .count { font-size: 12.5px; color: var(--paper-ink2); flex: 1; text-align: left; }
+.tray-item { position: relative; display: flex; align-items: center; min-height: 34px; }
+.tray-item .title { flex: 1; min-width: 0; font-size: 15px; color: var(--paper-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.tray-item .quiet-btn { width: 22px; height: 22px; }
+
+/* Day picker in the taskbar note */
+.picker { padding: 10px; border-radius: 10px; background: var(--paper-hover); margin-bottom: 12px; }
+.picker-head { display: flex; align-items: center; gap: 2px; margin-bottom: 6px; }
+.picker-head .month { font-size: 13px; font-weight: 600; flex: 1; text-align: left; }
+.picker-head .quiet-btn { width: 24px; height: 24px; }
+.picker-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.picker-letter { font-size: 10.5px; font-weight: 500; color: var(--paper-ink2); text-align: center; }
+.picker-day {
+  position: relative;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper-ink);
+}
+.picker-day.today { font-weight: 700; }
+.picker-day::after { content: ""; position: absolute; inset: 0; border-radius: 7px; border: 1.5px solid transparent; pointer-events: none; }
+.picker-day.is-today::after { border-color: var(--blue); }
+.picker-day.selected::after { border-color: color-mix(in oklch, var(--paper-ink) 45%, transparent); }
+.picker-day .dot, .day-cell .dot { position: absolute; left: 50%; bottom: 3px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: var(--paper-ink2); }
+
+/* ---------- Heat colors ---------- */
+
+.heat-0 { background: var(--heat0); color: var(--ink2); }
+.heat-1 { background: var(--heat1); color: var(--ink); }
+.heat-2 { background: var(--heat2); color: var(--ink); }
+.heat-3 { background: var(--heat3); color: var(--ink); }
+.heat-4 { background: var(--heat4); color: var(--on-blue); }
+.heat-5 { background: var(--heat5); color: var(--on-blue); }
+
+/* ---------- Calendar ---------- */
+
+.calendar-page { padding: 8px 20px 22px; display: flex; gap: 28px; align-items: flex-start; }
+.calendar-main { flex: 1; min-width: 0; }
+.calendar-note { flex: none; width: clamp(320px, 38cqw, 480px); }
+
+.grade-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.grade-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  flex: none;
+}
+.grade-A { background: var(--heat5); color: var(--on-blue); }
+.grade-B { background: var(--heat4); color: var(--on-blue); }
+.grade-C { background: var(--heat3); color: var(--ink); }
+.grade-D { background: var(--grade-d); color: var(--grade-d-ink); }
+.grade-F { background: var(--grade-f); color: var(--grade-f-ink); }
+.grade-none { background: var(--heat0); color: var(--ink2); }
+.grade-title { font-size: 15px; font-weight: 600; }
+.grade-sub { font-size: 12.5px; color: var(--ink2); }
+
+.month-grid { display: flex; flex-direction: column; }
+.grid-row { display: flex; }
+.grid-head { color: var(--ink2); font-weight: 500; text-align: center; align-items: flex-start; }
+
+.day-cell {
+  position: relative;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+.day-cell.future { background: color-mix(in oklch, var(--heat0) 55%, transparent); color: var(--ink2); }
+.day-cell.today { font-weight: 700; }
+.day-cell.today.low { color: var(--ink); }
+.day-cell::before { content: ""; position: absolute; inset: 0; border-radius: 9px; border: 1.5px solid transparent; pointer-events: none; }
+.day-cell:hover::before { border-color: color-mix(in oklch, var(--ink2) 55%, transparent); }
+.day-cell.selected::after {
+  content: "";
+  position: absolute;
+  inset: -3.5px;
+  border-radius: 11px;
+  border: 1.5px solid color-mix(in oklch, var(--ink) 38%, transparent);
+  pointer-events: none;
+}
+.day-cell .dot { width: 4px; height: 4px; margin-left: -2px; bottom: 5px; background: var(--ink2); }
+
+.week-cell {
+  position: relative;
+  border-radius: 9px;
+  background: var(--wk);
+  color: var(--wk-ink);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.week-cell::before { content: ""; position: absolute; inset: 0; border-radius: 9px; border: 1.5px solid transparent; pointer-events: none; }
+.week-cell:hover::before { border-color: color-mix(in oklch, var(--wk-ink) 50%, transparent); }
+
+.legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: var(--ink2); margin-top: 12px; }
+.legend .sw { width: 11px; height: 11px; border-radius: 3px; }
+.legend .less { margin-right: 4px; }
+.legend .more { margin-left: 4px; }
+
+.divider { height: 1px; background: var(--line); margin-top: 20px; }
+
+.week-report { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+.week-report h2 { margin: 0 0 4px; font-size: 13.5px; font-weight: 600; }
+.week-strip { display: flex; gap: 5px; margin-bottom: 6px; }
+.week-strip .d { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.week-strip .letter { font-size: 11px; color: var(--ink2); }
+.week-strip .val { width: 38px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600; }
+.week-strip .val.heat-0 { color: var(--ink); }
+.week-lines { font-size: 13px; color: var(--ink2); max-width: 420px; display: flex; flex-direction: column; gap: 6px; }
+.week-lines b { color: var(--ink); font-weight: 600; }
+.week-lines .lead { color: var(--ink); font-size: 13.5px; }
+.week-lines .lead b { font-size: 15px; }
+
+/* Hover labels: drawn in a layer above everything, so no card or scroll area can hide them. */
+.tip {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--tip-ink);
+  background: var(--tip-bg);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+/* ---------- Today ---------- */
+
+.today-page { display: flex; justify-content: center; padding: 12px 20px 24px; }
+.today-page .card { width: 440px; }
+
+/* ---------- Routines ---------- */
+
+.routines-page { padding: 12px 20px; max-width: 760px; font-size: 13px; }
+.routines-page > p { color: var(--ink2); margin: 0 0 16px; }
+.routine-empty { padding: 12px 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.routine-empty h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.routine-empty p { margin: 0; color: var(--ink2); max-width: 460px; }
+.routine-list { border-top: 1px solid var(--line); }
+.routine-row { display: flex; align-items: center; gap: 16px; padding: 10px 4px; border-bottom: 1px solid var(--line); }
+.routine-name { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 1px; }
+.routine-name input { border: 0; background: transparent; font-size: 13px; font-weight: 600; padding: 2px 4px; margin: 0 -4px; border-radius: 4px; }
+.routine-name input:hover { background: var(--hover); }
+.routine-name input:focus { background: var(--hover); }
+.routine-name .summary { font-size: 11.5px; color: var(--ink2); }
+.routine-row .stars { padding: 4px; height: auto; }
+.routine-row .stars .on { color: var(--ink2); }
+.routine-row .stars .off { color: var(--ink2); opacity: 0.35; }
+.weekday-toggles { display: flex; gap: 3px; }
+.weekday-toggle { width: 26px; height: 26px; border-radius: 6px; font-size: 11.5px; font-weight: 600; background: var(--hover); color: var(--ink2); }
+.weekday-toggle[aria-pressed="true"] { background: var(--blue); color: var(--on-blue); }
+.routine-row .remove { width: 22px; height: 22px; color: var(--ink2); border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; }
+.routine-row .remove:hover { background: var(--hover); color: var(--ink); }
+
+.primary-btn {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 5px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font-weight: 600;
+}
+.primary-btn:hover { filter: brightness(1.06); }
+.primary-btn:active { filter: brightness(0.94); }
+
+/* ---------- Settings ---------- */
+
+.settings-page { padding: 12px 20px 24px; max-width: 640px; display: flex; flex-direction: column; gap: 14px; }
+.settings-group { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.settings-item { display: flex; align-items: center; gap: 16px; padding: 12px 14px; min-height: 52px; }
+.settings-item + .settings-item { border-top: 1px solid var(--line); }
+.settings-item .label { flex: 1; min-width: 0; }
+.settings-item .label div:first-child { font-size: 13.5px; }
+.settings-item .hint { font-size: 12px; color: var(--ink2); margin-top: 2px; overflow-wrap: anywhere; user-select: text; }
+.settings-item select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--window);
+  min-width: 150px;
+}
+.settings-item .value { color: var(--ink2); }
+
+.switch { position: relative; width: 40px; height: 20px; border-radius: 10px; border: 1px solid var(--ink2); background: transparent; flex: none; transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out); }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink2); transition: transform 0.15s var(--ease-out), background-color 0.15s var(--ease-out); }
+.switch[aria-checked="true"] { background: var(--blue); border-color: var(--blue); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--on-blue); }
+.switch:disabled { opacity: 0.5; }
+
+/* ---------- Dialog ---------- */
+
+.dialog-scrim { position: fixed; inset: 0; background: var(--scrim); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.dialog { width: min(420px, calc(100vw - 32px)); background: var(--window); color: var(--ink); border-radius: 8px; border: 1px solid var(--line); padding: 20px 22px 16px; box-shadow: 0 16px 48px oklch(0 0 0 / 0.25); }
+.dialog h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+.dialog p { margin: 0 0 16px; color: var(--ink2); line-height: 1.45; }
+.dialog .actions { display: flex; justify-content: flex-end; }
+
+/* ---------- Panel window ---------- */
+
+.panel-scroll { height: 100vh; }
+.panel-root { width: 340px; }
+.panel-root .banner { margin: 0 12px 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

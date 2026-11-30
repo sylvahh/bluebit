@@ -1,0 +1,1926 @@
+{
+  "dayEndHour" : 4,
+  "days" : {
+    "2026-10-09" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "A20DF68D-F65C-4201-AC53-DC8E46EC3FBD",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "B9D47736-C0C7-4CFD-9A9D-AD932398B430",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "9C9B6752-7BBF-47B8-81EF-3E83D3B3EFDE",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : false,
+          "id" : "A1F7465C-33EA-4527-BA7B-942099035D65",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "48FD32DD-CD95-427B-844C-BBAACE0A3C7D",
+          "stars" : 1,
+          "title" : "Stretch 15 min"
+        },
+        {
+          "done" : false,
+          "id" : "A72BDEFC-C729-482A-8855-2395A08DBE95",
+          "stars" : 2,
+          "title" : "Update resume"
+        }
+      ]
+    },
+    "2026-10-10" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "9857E373-11FF-4A08-B66C-8522F9B784F3",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "5753D193-1A28-4999-9951-09EE775415E7",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "F540872B-CB92-49B9-86A3-5C1934F91D08",
+          "stars" : 2,
+          "title" : "Draft newsletter"
+        },
+        {
+          "carriedFrom" : "2026-10-09",
+          "done" : true,
+          "id" : "EED22D52-C8DF-4AC7-8731-F523DEE01F2E",
+          "stars" : 1,
+          "title" : "Water plants"
+        },
+        {
+          "done" : true,
+          "id" : "7538CCF4-29F9-4DE2-9A90-1B30DA886454",
+          "stars" : 2,
+          "title" : "Update resume"
+        }
+      ]
+    },
+    "2026-10-11" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "B03BDD11-4ACB-42F6-8EE8-CBC382DA4DB6",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "A5216392-59BA-4481-840B-7D4780D2D918",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "F3001AAC-BB9C-4998-AD19-3BF6E30946B2",
+          "routineID" : "EEFAA0D4-E910-43C5-8F5E-EE7BA1D3A7B1",
+          "stars" : 2,
+          "title" : "Weekly review"
+        },
+        {
+          "done" : true,
+          "id" : "9717EF64-5986-49D4-AE21-53D45CABE2C6",
+          "stars" : 2,
+          "title" : "Pay electricity bill"
+        }
+      ]
+    },
+    "2026-10-12" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "7F238A2C-B096-4B6F-BEFA-0B9D2BAAC29B",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : false,
+          "id" : "FC40775F-F9F4-4A74-95D0-5D8CC1E1E0DC",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "F46BFA00-DD9E-478A-9AFC-D8128BD4D1FF",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "5C606EE4-E1A7-4771-ADB8-BCAEBC30F1F4",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "891532E8-B47B-4EB7-A7BE-E34159ED5919",
+          "stars" : 1,
+          "title" : "Groceries"
+        }
+      ]
+    },
+    "2026-10-13" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "79BC0A5A-1274-4030-A1BA-5C19CEB623EA",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "88FC6119-7B57-44AB-A9A7-0170DE4EB782",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "B3F1DED5-0A1B-485F-87D1-2D8B405CD7F2",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "997D50E6-4B92-4D14-89E0-2CB81ABD44D2",
+          "stars" : 1,
+          "title" : "Back up laptop"
+        }
+      ]
+    },
+    "2026-10-14" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "5120C0FD-146E-45C1-866F-495DCDDDFC2E",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "D402F6EE-2A12-4F47-AA21-918218DDBFA5",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "35FD010A-E5DA-495C-A33D-252486598B00",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "503F75FA-7741-48DD-917F-4E64E8EB41D6",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "CA203DF0-2537-43E1-B329-FFE7F9ED891A",
+          "stars" : 1,
+          "title" : "Back up laptop"
+        }
+      ]
+    },
+    "2026-10-15" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : false,
+          "id" : "DBF2ACF2-2217-4691-AEC2-354F566E91A6",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "4B2AAB10-E7A6-41C6-8DF9-FE128872A223",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "97B55DCA-CC50-46A9-BDC5-3CF827E10BAA",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "3AE7FE28-6C8F-4B31-A400-EA4895C60BEB",
+          "stars" : 1,
+          "title" : "Plan the weekend"
+        },
+        {
+          "done" : true,
+          "id" : "258E997B-3FD3-48AB-BD30-BF355A7912B7",
+          "stars" : 1,
+          "title" : "Groceries"
+        }
+      ]
+    },
+    "2026-10-16" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "8EA6D325-7106-4537-8C7B-FE05C0C88ABB",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "1FDC6708-CA17-456E-8CB1-4ADFAEEABA27",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "A1136729-A8F1-419D-9C00-E41132CBE600",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : false,
+          "id" : "5FD5B736-AB17-44CA-977E-89CE9481B0E7",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "carriedFrom" : "2026-10-15",
+          "done" : true,
+          "id" : "EB9FA4F6-ACD8-4B03-AC1D-10B36B91785C",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        }
+      ]
+    },
+    "2026-10-17" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "806A614F-3FFE-4B72-A716-0A54BF5AF31B",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : false,
+          "id" : "38861AA0-23C8-4CED-96F9-0F66D3DBF7A5",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "00174528-5AD0-474E-92F2-7E5F24851739",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        },
+        {
+          "done" : true,
+          "id" : "FFC4521E-92F3-442F-81CF-3DFDC7C61FE0",
+          "stars" : 2,
+          "title" : "Reply to client emails"
+        },
+        {
+          "done" : false,
+          "id" : "45E206A6-195E-4345-9066-897C5313CCC1",
+          "stars" : 1,
+          "title" : "Call the bank"
+        }
+      ]
+    },
+    "2026-10-19" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : false,
+          "id" : "033271E1-8709-4556-B3BF-977C1700B76A",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "2BD75BD6-8B9D-4DAC-94BC-847663DCBCCB",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "3527C35F-375D-4260-9E93-8195B893915E",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "0E542204-5387-4E48-AAB9-C426F3F7EADC",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : false,
+          "id" : "011617FF-E870-4151-8526-98FA2BEFC360",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        }
+      ]
+    },
+    "2026-10-20" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "4B687718-E35F-4D58-AA54-D748A8076C28",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "FF3343A2-EA7D-49DD-ACEB-F886F8C86944",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "97B750D6-C279-43B5-BF38-89BF5916D225",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : false,
+          "id" : "2D3C190C-48E6-4DCE-8409-DCA6B23E7DC0",
+          "stars" : 2,
+          "title" : "Update resume"
+        },
+        {
+          "done" : false,
+          "id" : "EBE559E5-9172-438E-9BE5-46BDFD2CB288",
+          "stars" : 1,
+          "title" : "Groceries"
+        }
+      ]
+    },
+    "2026-10-21" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "6337EA36-DF06-41EA-9DA1-73F5E3796B9B",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "C1FE98FF-3E7B-4235-8EF8-096A75D54085",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "DD3C831B-7F64-4BE3-B268-FD94678CC498",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "AD19C6A2-3F82-4014-A5AE-A57F0537F95F",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "0244ABF6-21CC-4434-9C71-30CB00F505F4",
+          "stars" : 1,
+          "title" : "Stretch 15 min"
+        },
+        {
+          "done" : true,
+          "id" : "1930BFE1-A77E-41C2-A368-EAECEAB6D62C",
+          "stars" : 1,
+          "title" : "Book dentist"
+        }
+      ]
+    },
+    "2026-10-22" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "A6BDBD93-1038-4748-96A1-44CFA7D74DDE",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "AA78F3C3-0DD0-4D33-ADC5-1A4D8AFECA8D",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "CB72ACB9-9B5D-43F9-AAC0-B07A54308EAC",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "0E291675-E0D0-4CD8-8DB4-0379DE985B3B",
+          "stars" : 2,
+          "title" : "Draft newsletter"
+        },
+        {
+          "done" : true,
+          "id" : "A246499B-CA04-4C24-A68C-2807D847D808",
+          "stars" : 1,
+          "title" : "Water plants"
+        }
+      ]
+    },
+    "2026-10-23" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "BD770508-7AFD-4BBA-9DAA-155B1E4F346E",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "AD2766F9-3201-41F7-9C06-59E13C915159",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "B2990506-173F-4D1E-BCEA-50811E7418CB",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "84012222-D8AB-43E4-8249-7FC9920D6CCB",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "7726A78A-66EA-49DF-A820-66AEA3D05A1B",
+          "stars" : 1,
+          "title" : "Plan the weekend"
+        },
+        {
+          "done" : true,
+          "id" : "967AD439-2328-4043-9569-1200C8EE8CA4",
+          "stars" : 2,
+          "title" : "Draft newsletter"
+        }
+      ]
+    },
+    "2026-10-24" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "FE458FC5-BF89-4D4F-B76D-77BAE19A94DE",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "FDB2C31F-70BB-4C82-A3B9-34BFC736E46C",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : false,
+          "id" : "D1A81C71-E04F-42E4-8D0F-BD1A93993364",
+          "stars" : 2,
+          "title" : "Reply to client emails"
+        },
+        {
+          "done" : true,
+          "id" : "DF0ED9FB-8648-497E-A13F-0603E5AED9F1",
+          "stars" : 2,
+          "title" : "Update resume"
+        },
+        {
+          "done" : true,
+          "id" : "98FE9469-D27E-45E2-AB0B-FF49B41D74FE",
+          "stars" : 1,
+          "title" : "Plan the weekend"
+        }
+      ]
+    },
+    "2026-10-26" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "9B5E1925-AAC6-418D-92AE-2189AAE2F11B",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "E932B665-08F7-4762-848A-94618A6F9A61",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "3240784B-226F-46A3-A279-C92733ECC3E7",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : false,
+          "id" : "8139925E-7F0C-4A01-AB3E-974D9DB22904",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "carriedFrom" : "2026-10-25",
+          "done" : false,
+          "id" : "F5486A2C-C9A9-419F-B09D-EEBFAAB7928B",
+          "stars" : 2,
+          "title" : "Update resume"
+        }
+      ]
+    },
+    "2026-10-28" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "616C48BA-5BFD-40AE-965F-908E71427138",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : false,
+          "id" : "AFBC27B9-5F7D-4376-BEEE-0A6D05B8B49D",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "311875CE-1A3E-43FF-AE81-C766A6ED3D68",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "091B8423-B6B4-4DD2-AB31-763C96AA5344",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "carriedFrom" : "2026-10-27",
+          "done" : false,
+          "id" : "FAF5659E-68C8-4D1A-9376-A73451989F1F",
+          "stars" : 1,
+          "title" : "Stretch 15 min"
+        }
+      ]
+    },
+    "2026-10-29" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "54AE15C6-D630-4B80-810F-9DA2F94CC0CA",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "1A8F36DF-DC46-4ADA-9785-55395DC460B2",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "84B9BF95-20A5-47B9-A1E6-EFE464978FE3",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "0496EF91-093E-4A65-A9FD-66225D858670",
+          "stars" : 1,
+          "title" : "Groceries"
+        },
+        {
+          "done" : true,
+          "id" : "2EE762B1-ABE3-472B-88FB-2E614BDD001E",
+          "stars" : 2,
+          "title" : "Update resume"
+        },
+        {
+          "done" : true,
+          "id" : "EC8B29C4-54FB-418F-A099-8ADDE13F5063",
+          "stars" : 1,
+          "title" : "Water plants"
+        }
+      ]
+    },
+    "2026-10-30" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "090A0B68-B744-423E-8327-05F94B8154E4",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "4030AED1-A824-472B-84C3-168408C472CA",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "D8787B4B-4390-4C91-B01F-D259B55C321F",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "6F6F751E-21EF-4D52-A24B-BC1FCC7FDB10",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "E2073435-308B-45C3-8345-EEF6B4D21ACE",
+          "stars" : 1,
+          "title" : "Back up laptop"
+        }
+      ]
+    },
+    "2026-10-31" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "D9B92F28-781B-462E-B179-894317A95AEB",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "C50E4EA8-CE42-412B-AB7D-B33673AD1703",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "carriedFrom" : "2026-10-30",
+          "done" : false,
+          "id" : "04DB4B2A-66C3-4F54-B39C-8D232A9AB5F2",
+          "stars" : 2,
+          "title" : "Pay electricity bill"
+        }
+      ]
+    },
+    "2026-11-02" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "1D9C9223-C0AB-4DEF-80BA-7CB9FCE7C259",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "A7830476-C68B-4C24-A632-80167251BF70",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "07DC2BC4-C22B-46AE-80A1-2E91E072E9E5",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "5D13ED60-4573-48D4-8052-7D9CB32E756B",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "carriedFrom" : "2026-11-01",
+          "done" : true,
+          "id" : "B8E11546-B04B-4400-AC10-A1E920BAF2D1",
+          "stars" : 1,
+          "title" : "Back up laptop"
+        }
+      ]
+    },
+    "2026-11-03" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "976F065E-A33B-4C40-BACB-13EB0C5E26F7",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "8B4E9869-D58C-4FB6-AF70-B24B46ADFA6E",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "801A91AD-7BD7-484F-83DD-FA7C30264284",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "AA7C61A0-9E5E-4EF2-9D40-09782E51E005",
+          "stars" : 2,
+          "title" : "Update resume"
+        },
+        {
+          "done" : false,
+          "id" : "55465E48-8447-4A2E-A5CC-C81269B5C34C",
+          "stars" : 1,
+          "title" : "Stretch 15 min"
+        }
+      ]
+    },
+    "2026-11-04" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "67085FC1-FF39-426C-97F7-C5AEA587547D",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "DB546781-7C76-45D8-BE52-74B67F5604B3",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "BBE89F7D-71CE-4857-98AD-38418E69468E",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "3EFE3D32-2D80-445F-B6C5-54EF4E699CA4",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "A62737E6-8851-4723-B1AA-8FE16CDF9BE2",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        },
+        {
+          "done" : true,
+          "id" : "EFC091E7-1114-4EF8-82DD-8D008B1E2B91",
+          "stars" : 2,
+          "title" : "Draft newsletter"
+        }
+      ]
+    },
+    "2026-11-05" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "F1A6DD15-2CA0-460C-A86E-9DDD39DF21C9",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "781ABB98-D7DE-4377-8D84-AC98019E3B91",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "F45B0DC5-2C72-4D78-B9EA-4BF78BA2F2F5",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "289497BB-A00B-4492-9EA3-9C96F9C9246E",
+          "stars" : 2,
+          "title" : "Reply to client emails"
+        },
+        {
+          "done" : true,
+          "id" : "F77357B8-59D5-4B4C-BCAD-EB3812B0FC3E",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        }
+      ]
+    },
+    "2026-11-06" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "FF184E1D-FA5E-4B89-BC29-A5439F09B64C",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "5869A880-C028-474C-A4E5-6CD14679B020",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "E09923E7-618C-4C52-9E51-D143217BF0AE",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "A1542AB3-0E22-416F-B120-1F98C66F372B",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "03F38C2E-8E40-4673-B4C8-4F84818B643F",
+          "stars" : 1,
+          "title" : "Book dentist"
+        }
+      ]
+    },
+    "2026-11-07" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "927C59A4-DA8B-495F-A00F-6CD01887EA8D",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "2F773DC1-CFA6-497A-80D2-97A799EDFC1F",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "506A2FF6-7A7A-4E88-8B46-FF6062DEA065",
+          "stars" : 1,
+          "title" : "Stretch 15 min"
+        },
+        {
+          "done" : true,
+          "id" : "19297C29-672C-4973-B345-A3798AD2EB14",
+          "stars" : 1,
+          "title" : "Book dentist"
+        }
+      ]
+    },
+    "2026-11-08" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "06BAE3D3-7508-48C5-A236-2BA769D50AFB",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "65C8C674-1C48-4A81-89B1-BB8B58EA70C0",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : false,
+          "id" : "EDE29725-856C-4522-AA37-483D604CA662",
+          "routineID" : "EEFAA0D4-E910-43C5-8F5E-EE7BA1D3A7B1",
+          "stars" : 2,
+          "title" : "Weekly review"
+        },
+        {
+          "done" : false,
+          "id" : "1F6D0F1D-A1A3-420C-8E2F-B3E504227239",
+          "stars" : 2,
+          "title" : "Pay electricity bill"
+        }
+      ]
+    },
+    "2026-11-09" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "F9E1EDA8-F223-4743-B8C2-B52FC9491A96",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "9D7EF0FF-D01F-424D-AD93-4FBC41858239",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "BE305D78-755E-45CE-BCCA-78915CECDB89",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "EC78CD51-9149-4D5B-A45E-38E1BBF59A73",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "71374161-9BA6-4D43-9F73-24DDF5AA5C1B",
+          "stars" : 1,
+          "title" : "Water plants"
+        },
+        {
+          "done" : true,
+          "id" : "55DCC917-918B-40B1-9F3E-FB48142FEDFB",
+          "stars" : 2,
+          "title" : "Update resume"
+        }
+      ]
+    },
+    "2026-11-10" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "E8921D0F-BBA0-4C9B-95D8-7FCEBD7300E9",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "9FA59080-5073-4697-9E58-0FE8B7930406",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "B3AF8C46-FED7-4CD4-BEA1-EA1B687EA087",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "B1DE0052-99D6-455B-B953-7ECBE744AC81",
+          "stars" : 1,
+          "title" : "Call the bank"
+        }
+      ]
+    },
+    "2026-11-11" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "76EE49E7-5539-4FCA-B528-5727A1F5C88A",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "810F8DC1-4E31-4020-8000-BFA45677DB2D",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "2403688A-8335-43DF-AABC-BCC2EBB1969E",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "006022FD-3F9D-415F-89D1-32DE9DE68A70",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "6A88C525-9967-4A4E-9C31-62C940ADD320",
+          "stars" : 2,
+          "title" : "Update resume"
+        },
+        {
+          "done" : true,
+          "id" : "D59B9C9F-8FC2-4EDD-8D96-7CC5EE654B14",
+          "stars" : 1,
+          "title" : "Back up laptop"
+        },
+        {
+          "done" : false,
+          "id" : "772B960D-0C69-4E71-8F88-F42E4A79B209",
+          "stars" : 1,
+          "title" : "Book dentist"
+        }
+      ]
+    },
+    "2026-11-12" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "978F059D-557A-4FA2-B2D0-F6173F977FFF",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "E9E69970-1321-47F7-94BA-50A9729BDFF8",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "1C6D02C9-DD7F-4727-A658-EF55A9F4528D",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "5E500E66-BCD3-423A-85AE-3B2F3468E0EB",
+          "stars" : 1,
+          "title" : "Plan the weekend"
+        },
+        {
+          "done" : true,
+          "id" : "ACEF0E92-C487-4DA2-8796-825CB1D0A4A3",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        }
+      ]
+    },
+    "2026-11-13" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "23C5B694-C2C2-4255-92DC-73AE292323F5",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "C3C1C44E-8087-4316-B6B9-3B8206B21422",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "520EE2D5-567E-4FBF-B24B-0E5EF5FC26F2",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "85F44105-EA0C-4DAD-95E3-D836A0BEF37B",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : false,
+          "id" : "9740C6D7-BC25-4056-948C-631B4F24D74C",
+          "stars" : 1,
+          "title" : "Call the bank"
+        },
+        {
+          "done" : true,
+          "id" : "B9599062-8A0D-4595-84F0-123C1384F4C4",
+          "stars" : 1,
+          "title" : "Back up laptop"
+        }
+      ]
+    },
+    "2026-11-14" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "45703C7F-FA5E-4C2F-A081-E8DB27CB0396",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "08324D2D-FB5E-4BBE-BE5F-55F1ECF6EBE0",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "65848A59-4BE4-4078-A788-9A4F4694A1BD",
+          "stars" : 1,
+          "title" : "Back up laptop"
+        },
+        {
+          "done" : true,
+          "id" : "E5E664ED-AA24-4117-BCD2-AD0B66F4E729",
+          "stars" : 2,
+          "title" : "Update resume"
+        }
+      ]
+    },
+    "2026-11-15" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : false,
+          "id" : "91829845-730C-42D5-971E-CEB1DE340FC0",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "FC7F6E9D-5E75-42F6-A908-971BA12E3CEE",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "94B32E5D-5E28-4CE4-BB81-C5D902782DBB",
+          "routineID" : "EEFAA0D4-E910-43C5-8F5E-EE7BA1D3A7B1",
+          "stars" : 2,
+          "title" : "Weekly review"
+        },
+        {
+          "done" : true,
+          "id" : "27C9B204-BB0F-4F13-AADB-3AF3E4136316",
+          "stars" : 2,
+          "title" : "Update resume"
+        },
+        {
+          "done" : true,
+          "id" : "16AC6880-72A1-4E48-AC34-966A1F6AE1B9",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        }
+      ]
+    },
+    "2026-11-16" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "32254A24-6CEB-40A3-9C7C-47CC0524F775",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "45F40D9E-27FB-4929-82BE-3BEA21FFB105",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "CDB73829-B967-42EE-ABA6-4873C6FE8E3F",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "66019C87-11E9-425B-B9CE-5C18702F5198",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "B7B5D447-D453-4D3B-85A4-43A15C6326C0",
+          "stars" : 1,
+          "title" : "Stretch 15 min"
+        },
+        {
+          "done" : true,
+          "id" : "51CEF7F4-C4DA-4CB4-8FA3-F1CD17582C2A",
+          "stars" : 1,
+          "title" : "Groceries"
+        }
+      ]
+    },
+    "2026-11-17" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "E25F8C43-425F-402D-84FD-B62E4C91B4AE",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "0399AF05-72F9-4C5A-8FA8-03AD88502197",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : false,
+          "id" : "A9ED6CBC-71EE-4183-A2C0-30322A1AD8D2",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "C55465EB-16E4-4563-AEEC-C6DFB7D20D22",
+          "stars" : 2,
+          "title" : "Draft newsletter"
+        },
+        {
+          "done" : false,
+          "id" : "15B3BC3C-E36F-4FB6-9B1B-4EEC53FF155A",
+          "stars" : 1,
+          "title" : "Back up laptop"
+        },
+        {
+          "done" : false,
+          "id" : "BE732E57-9F89-4AFA-984E-95B7FA271747",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        }
+      ]
+    },
+    "2026-11-18" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "FD73E0A6-F405-4F51-9900-7FC3BBE9E0DD",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "916243B5-C476-444B-927A-92B21FD13F72",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "4FF1A0A5-1ABE-4A41-87C6-B63B4E0441AC",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "BFC2923B-F4CB-4D17-86A5-9E6F740FFDFB",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "79D5BA64-4BB4-4C15-B7E5-4970B4DC0471",
+          "stars" : 1,
+          "title" : "Call the bank"
+        }
+      ]
+    },
+    "2026-11-20" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "D2C5FBDC-11D2-4887-8D42-BDC2E76FDBD1",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "903430C4-9498-4968-AC1D-DBAC93B37879",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "74C25815-6D73-45B5-B85E-74C8231BEEDF",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "4770B0E6-93C1-4E2B-9083-DD97A40F5EBD",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "carriedFrom" : "2026-11-19",
+          "done" : true,
+          "id" : "178974A7-99AC-4447-9158-EEF22B0E6F74",
+          "stars" : 2,
+          "title" : "Pay electricity bill"
+        },
+        {
+          "done" : false,
+          "id" : "6F07479D-E26C-400D-A05B-AC576135C4ED",
+          "stars" : 1,
+          "title" : "Book dentist"
+        }
+      ]
+    },
+    "2026-11-21" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "7F5BABB6-B660-4E20-A0D3-DD952B38B6BF",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "F992C656-8199-4642-AE63-41E4C93DE40A",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "D8135E22-5BB8-4637-8547-D43B2CFF46B3",
+          "stars" : 1,
+          "title" : "Plan the weekend"
+        }
+      ]
+    },
+    "2026-11-22" : {
+      "edited" : true,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "E8C34278-148C-428B-8F66-E8B0A44E7026",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "E54B7958-4EDF-4EED-8D62-B5A89B73F474",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "D54EA33A-90F1-40A5-913A-BABD5A41B1BC",
+          "routineID" : "EEFAA0D4-E910-43C5-8F5E-EE7BA1D3A7B1",
+          "stars" : 2,
+          "title" : "Weekly review"
+        },
+        {
+          "done" : true,
+          "id" : "2E8D4849-CF3D-4CFA-A506-AAD9E5262736",
+          "stars" : 2,
+          "title" : "Draft newsletter"
+        },
+        {
+          "done" : true,
+          "id" : "2DF796D3-51E2-4282-8886-7250F64891A2",
+          "stars" : 1,
+          "title" : "Plan the weekend"
+        },
+        {
+          "done" : true,
+          "id" : "E1D2106F-7410-4A8C-984C-7C87797380BC",
+          "stars" : 1,
+          "title" : "Stretch 15 min"
+        }
+      ]
+    },
+    "2026-11-23" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "378D7288-430B-4297-8FD0-33318595DC68",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "3912809B-9384-49E4-8F7A-33C94DD71E55",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "A6AB27DD-8CC6-440E-8298-50F44811F957",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : false,
+          "id" : "4016451B-C45C-4E7E-9A83-4EFC3CEBE33E",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : false,
+          "id" : "0B1485CE-5821-4083-BFAA-FBB401DDF7C9",
+          "stars" : 1,
+          "title" : "Groceries"
+        },
+        {
+          "carriedFrom" : "2026-11-22",
+          "done" : false,
+          "id" : "EAB6E38D-78CF-4044-BEB7-A8224AD71A6A",
+          "stars" : 1,
+          "title" : "Clean the desk"
+        }
+      ]
+    },
+    "2026-11-24" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "147EA84B-4B66-403D-AB1E-A11FB2D65062",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "D0793D51-B8B9-4EBE-A795-908662CE3FCC",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "5DF0921E-18C4-4D6B-AD03-FA9AB8CDA4FB",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : true,
+          "id" : "8D46D5E0-C047-4981-86CB-E183DA74E36A",
+          "stars" : 2,
+          "title" : "Draft newsletter"
+        },
+        {
+          "done" : true,
+          "id" : "1DE1AA74-47B0-400E-9DF4-CB1BF5BFEFE0",
+          "stars" : 1,
+          "title" : "Call the bank"
+        }
+      ]
+    },
+    "2026-11-25" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "BECF6B8E-F887-49CD-857B-0C8AE7EFC047",
+          "routineID" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+          "stars" : 2,
+          "title" : "Workout"
+        },
+        {
+          "done" : true,
+          "id" : "CA14CFB4-79FA-4E9D-A88A-BECF34A61448",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "0C7C9D79-A215-4AEA-BA55-FAA459D6E1F5",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "84713548-9AE0-436E-BBAC-E0E6570BC23F",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "carriedFrom" : "2026-11-24",
+          "done" : true,
+          "id" : "D6C1E843-1DAC-47C5-ACC1-0EA7B36809D8",
+          "stars" : 1,
+          "title" : "Book dentist"
+        },
+        {
+          "done" : true,
+          "id" : "3030EFD8-6ACF-4420-8FED-069DFF8C0709",
+          "stars" : 2,
+          "title" : "Pay electricity bill"
+        },
+        {
+          "done" : true,
+          "id" : "E197BD8A-49E9-42C5-8D10-EDEDA620B821",
+          "stars" : 2,
+          "title" : "Update resume"
+        }
+      ]
+    },
+    "2026-11-26" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "846FCA5E-ED1E-476C-B534-758D8EAFF933",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "2C9D0A6C-8D62-42CC-9CF5-C9C80AC70597",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : false,
+          "id" : "08826116-6BE4-4BAE-A52B-AE67235D1549",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "done" : false,
+          "id" : "AF4D6365-3E8C-4F63-AD63-660AC21DB719",
+          "stars" : 2,
+          "title" : "Invoice for October"
+        },
+        {
+          "done" : true,
+          "id" : "7272CBDD-63ED-4C6A-8C43-C411B0E17004",
+          "stars" : 1,
+          "title" : "Book dentist"
+        }
+      ]
+    },
+    "2026-11-27" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : true,
+          "id" : "71D571C1-BF9A-4E4B-8BBC-2B7B2E157693",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : true,
+          "id" : "EA338E83-A2A6-418A-BC47-2339FA65F22E",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "0A0738EE-C5DB-483F-B873-6AC7379F098E",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        },
+        {
+          "carriedFrom" : "2026-11-26",
+          "done" : false,
+          "id" : "9BA36D0B-F2A2-440D-ABE4-6A2118044F14",
+          "stars" : 2,
+          "title" : "Invoice for October"
+        },
+        {
+          "done" : false,
+          "id" : "F61DB16A-0053-4702-8146-5E116391F720",
+          "stars" : 1,
+          "title" : "Fix bike light"
+        },
+        {
+          "done" : true,
+          "id" : "918FAA35-DBBD-41A5-80DA-C4915E497226",
+          "stars" : 2,
+          "title" : "Reply to client emails"
+        }
+      ]
+    },
+    "2026-11-28" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : false,
+          "id" : "1AF9BC10-2EDC-4C5D-B713-FB2F7C2270B6",
+          "stars" : 3,
+          "title" : "Apply for jobs"
+        },
+        {
+          "done" : true,
+          "id" : "B5A833E7-3C94-4AF9-A1CC-1AD08A4B07DC",
+          "routineID" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+          "stars" : 3,
+          "title" : "Deep work, 2 hours"
+        },
+        {
+          "done" : false,
+          "id" : "2ECB80B9-A8F9-4008-81F4-91FC6A0C46FD",
+          "stars" : 2,
+          "title" : "Build onboarding flow"
+        },
+        {
+          "done" : false,
+          "id" : "00A0B0D3-117C-455C-8F73-E7F31F748179",
+          "routineID" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+          "stars" : 1,
+          "title" : "Read 20 pages"
+        },
+        {
+          "done" : true,
+          "id" : "0AF31ED1-DC96-4FF3-B879-1332027A2E4C",
+          "stars" : 1,
+          "title" : "Groceries"
+        },
+        {
+          "done" : false,
+          "id" : "3EA78254-6A73-49E0-ABB9-DC0461BE32AC",
+          "routineID" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+          "stars" : 1,
+          "title" : "Organise next day"
+        }
+      ],
+      "tray" : {
+        "from" : "2026-11-27",
+        "tasks" : [
+          {
+            "done" : false,
+            "id" : "A602E89C-0CC5-44B7-B64B-2644E0332FB3",
+            "stars" : 2,
+            "title" : "Invoice for October"
+          },
+          {
+            "done" : false,
+            "id" : "CA3CB3EE-3FB3-4D5F-8190-8DA3F4A0AE4D",
+            "stars" : 1,
+            "title" : "Fix bike light"
+          }
+        ]
+      }
+    },
+    "2026-11-30" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : false,
+          "id" : "A77026DD-9DD6-4564-BD1A-9140B3DB89E4",
+          "stars" : 2,
+          "title" : "Dentist at 10:30"
+        }
+      ]
+    },
+    "2026-12-04" : {
+      "edited" : false,
+      "tasks" : [
+        {
+          "done" : false,
+          "id" : "0E323D56-ABFE-44FE-9EC0-1A26FE77463E",
+          "stars" : 2,
+          "title" : "Send birthday gift"
+        }
+      ]
+    }
+  },
+  "lastRolledDay" : "2026-11-28",
+  "routines" : [
+    {
+      "id" : "E84EA675-4F00-4D56-8888-EB51CE8CB11D",
+      "stars" : 2,
+      "title" : "Workout",
+      "weekdays" : [
+        2,
+        4,
+        0
+      ]
+    },
+    {
+      "id" : "BCC00F50-CD8E-4C32-BA4B-B123F6975A94",
+      "stars" : 3,
+      "title" : "Deep work, 2 hours",
+      "weekdays" : [
+        3,
+        2,
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "id" : "7CA86B51-C4DE-4B73-A8E7-3D2E20F1AC81",
+      "stars" : 1,
+      "title" : "Read 20 pages",
+      "weekdays" : [
+        6,
+        1,
+        4,
+        0,
+        5,
+        2,
+        3
+      ]
+    },
+    {
+      "id" : "3D6ACBEA-EBAC-481F-8BD1-B3EEBF42A79D",
+      "stars" : 1,
+      "title" : "Organise next day",
+      "weekdays" : [
+        5,
+        3,
+        6,
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id" : "EEFAA0D4-E910-43C5-8F5E-EE7BA1D3A7B1",
+      "stars" : 2,
+      "title" : "Weekly review",
+      "weekdays" : [
+        6
+      ]
+    }
+  ],
+  "version" : 1
+}
