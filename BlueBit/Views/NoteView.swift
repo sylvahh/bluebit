@@ -161,7 +161,7 @@ struct NoteView: View {
         }
         if scope == .panel && tasks.count > 9 {
             ScrollView { list }
-                .scrollIndicators(.automatic)
+                .scrollIndicators(.never) // Still scrolls; no bar on top of the checkboxes.
                 .frame(height: 9 * 41)
         } else {
             list

@@ -46,6 +46,8 @@ struct CalendarContent: View {
                     .padding(.top, 16)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            // Drawn above the day's note, so hover labels near the Week column aren't hidden under it.
+            .zIndex(1)
 
             NoteView(day: store.selectedDay, scope: .inspector)
                 .id(store.selectedDay)
